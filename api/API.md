@@ -69,5 +69,14 @@ const cloud = WorkBuddyCloud.createWorkBuddyCloud({
 - 微信登录回调需发布后的 HTTPS 域名（localhost / 预览地址不支持）。
 
 ## 五、前端页面
-- `index.html` — 前台：首页 / 社团广场 / 活动 / 关于我们 / 服务 / 联系我们 / 个人中心
-- `admin.html` — 后台：数据概览 / 社团 / 活动 / 成员 / 留言管理
+- `frontend/index.html` — 前台：首页 / 社团广场 / 活动 / 关于我们 / 服务 / 联系我们 / 个人中心
+- `backend/admin.html` — 后台：数据概览 / 社团 / 活动 / 成员 / 留言管理
+
+## 六、同源反向代理（部署相关）
+Cloudflare Pages 部署在 `*.pages.dev` 时，云端 publishableKey 按精确 Origin 校验会拒绝新域名。
+工程通过 `backend/functions/.cloud/[[path]].js`（Cloudflare Pages Function）拦截本站 `/.cloud/*`
+请求，转发到原云端并把 Origin 改写为白名单域名。前端 `PUB.endpoint` 自动判断：
+- 原 WorkBuddy 域名 → 直连云端
+- 其他域名（pages.dev / 本地） → 走 location.origin 同源代理
+
+部署由 `.wrangler/deploy.sh` 组装 `dist/` 后执行，详见根目录 `README.md`。

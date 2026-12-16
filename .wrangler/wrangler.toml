@@ -1,0 +1,13 @@
+# ============================================================
+# Cloudflare Pages 部署配置 — 同频 · 校园社团交友平台
+# 用法：在项目根目录执行  wrangler pages deploy . --project-name=campus-club-tongpin
+# 注意：Functions 目录须位于部署根目录下的 functions/
+#       （本仓库由 .wrangler/deploy.sh 自动组装到临时目录后部署）
+# ============================================================
+name = "campus-club-tongpin"
+compatibility_date = "2026-12-16"
+pages_build_output_dir = "."
+
+# 生产分支
+[env.production]
+name = "campus-club-tongpin"
