@@ -1,0 +1,11 @@
+# 部署临时目录（由 .wrangler/deploy.sh 生成）
+dist/
+
+# Wrangler 本地缓存 / 状态（可能含账户信息）
+.wrangler/cache/
+.wrangler/state/
+.wrangler/tmp/
+
+# 系统文件
+.DS_Store
+Thumbs.db
