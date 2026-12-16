@@ -227,8 +227,10 @@ tbody tr:last-child td{border-bottom:none}
 <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* ===== 云客户端（与前台同一应用、同一 Origin） ===== */
+const CLOUD_ORIGIN="https://campus-club-90988.app.workbuddy.host";
+// 原域名直连；Cloudflare Pages 等域名走本站 /.cloud/* 同源代理，规避 Origin 白名单限制。
 const PUB={
-  endpoint:"https://campus-club-90988.app.workbuddy.host",
+  endpoint:(location.origin===CLOUD_ORIGIN)?CLOUD_ORIGIN:location.origin,
   oauthRelayBaseUrl:"https://www.workbuddy.cn/v2/as/genie-baas/oauth",
   publishableKey:"wbpk_ccA0KBRDGeF6yuwISiwPmb_aJD6eA1tb7K6uFSxwvlmqJP6UgR0ZLp1"
 };

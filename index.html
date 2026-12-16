@@ -544,8 +544,11 @@ h1,h2,h3,h4{line-height:1.25;letter-spacing:-.02em;margin:0}
 <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* ================= 云客户端初始化 ================= */
+const CLOUD_ORIGIN = "https://campus-club-90988.app.workbuddy.host";
+// 在原 WorkBuddy 域名下直连云端；在其他域名（如 Cloudflare Pages / GitHub Pages + 反代）
+// 下走本站同源的 /.cloud/* 代理，规避 publishableKey 的 Origin 白名单限制。
 const PUB = {
-  endpoint: "https://campus-club-90988.app.workbuddy.host",
+  endpoint: (location.origin === CLOUD_ORIGIN) ? CLOUD_ORIGIN : location.origin,
   oauthRelayBaseUrl: "https://www.workbuddy.cn/v2/as/genie-baas/oauth",
   publishableKey: "wbpk_ccA0KBRDGeF6yuwISiwPmb_aJD6eA1tb7K6uFSxwvlmqJP6UgR0ZLp1"
 };
