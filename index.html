@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="校园社团交友平台 - 发现同好，加入社团，一起成长">
+<title>同频 · 校园社团交友</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+/* ========== 设计 Token ========== */
+:root{
+  --primary-50:#eef2ff;--primary-100:#e0e7ff;--primary-500:#6366f1;--primary-600:#4f46e5;--primary-700:#4338ca;--primary-900:#312e81;
+  --accent-400:#fbbf24;--accent-500:#f59e0b;--accent-600:#d97706;
+  --slate-50:#f8fafc;--slate-100:#f1f5f9;--slate-200:#e2e8f0;--slate-300:#cbd5e1;--slate-400:#94a3b8;--slate-500:#64748b;--slate-600:#475569;--slate-700:#334155;--slate-900:#0f172a;
+  --success:#16a34a;--error:#dc2626;--warning:#d97706;--info:#2563eb;
+  --bg:#ffffff;--bg-soft:var(--slate-50);--surface:#ffffff;
+  --text:var(--slate-900);--text-muted:var(--slate-600);--text-subtle:var(--slate-500);
+  --border:var(--slate-200);
+  --radius-sm:8px;--radius:14px;--radius-lg:22px;--radius-full:999px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.06);--shadow:0 6px 20px rgba(15,23,42,.08);--shadow-lg:0 18px 48px rgba(15,23,42,.14);
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Segoe UI",Roboto,sans-serif;
+  --maxw:1120px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--primary-500);outline-offset:2px;border-radius:4px}
+.skip-link{position:absolute;left:-9999px;top:8px;background:var(--primary-600);color:#fff;padding:10px 16px;z-index:9999;border-radius:8px}
+.skip-link:focus{left:8px}
+.container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ========== 按钮 ========== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:var(--radius-full);padding:12px 24px;font-weight:600;font-size:15px;line-height:1;transition:transform .22s ease,box-shadow .22s ease,background .22s ease;min-height:44px}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--primary-600);color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.28)}
+.btn-primary:hover{background:var(--primary-700);box-shadow:0 10px 24px rgba(79,70,229,.36)}
+.btn-accent{background:var(--accent-500);color:#fff;box-shadow:0 6px 16px rgba(245,158,11,.28)}
+.btn-accent:hover{background:var(--accent-600)}
+.btn-outline{background:transparent;color:var(--primary-700);border:2px solid var(--primary-200, #c7d2fe)}
+.btn-outline:hover{background:var(--primary-50)}
+.btn-ghost{background:transparent;color:var(--text-muted)}
+.btn-ghost:hover{background:var(--slate-100)}
+.btn-sm{padding:8px 16px;font-size:13px;min-height:36px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+/* ========== 导航 ========== */
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.5px;color:var(--primary-700)}
+.logo-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--primary-600),var(--primary-500));color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 4px 12px rgba(79,70,229,.3)}
+.nav-menu{display:none;align-items:center;gap:4px}
+.nav-menu a{padding:9px 14px;border-radius:10px;font-weight:500;color:var(--text-muted);font-size:15px;transition:background .2s,color .2s}
+.nav-menu a:hover{background:var(--slate-100);color:var(--text)}
+.nav-menu a.active{color:var(--primary-700);background:var(--primary-50);font-weight:600}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:none;background:var(--slate-100);border-radius:12px;color:var(--text)}
+.nav-toggle svg{width:22px;height:22px}
+.user-chip{display:none;align-items:center;gap:8px;background:var(--slate-100);border-radius:var(--radius-full);padding:4px 4px 4px 12px;font-weight:600;font-size:14px}
+.user-chip .avatar{width:30px;height:30px;border-radius:50%;background:var(--primary-100);color:var(--primary-700);display:grid;place-items:center;font-size:13px;overflow:hidden}
+.user-chip .avatar img{width:100%;height:100%;object-fit:cover}
+.mobile-menu{display:none;padding:12px 20px 20px;border-bottom:1px solid var(--border);background:#fff}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:12px 14px;border-radius:10px;font-weight:500;color:var(--text-muted)}
+.mobile-menu a.active{background:var(--primary-50);color:var(--primary-700)}
+
+/* ========== 页面切换 ========== */
+.page{display:none;animation:fade .4s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ========== Hero ========== */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#f5f3ff 0%,#eef2ff 45%,#fff 100%);padding:64px 0 72px}
+.hero::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.16),transparent 70%);top:-160px;right:-120px}
+.hero::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.14),transparent 70%);bottom:-180px;left:-100px}
+.hero-inner{position:relative;display:grid;gap:40px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--primary-100);color:var(--primary-700);padding:8px 16px;border-radius:var(--radius-full);font-size:13px;font-weight:600;box-shadow:var(--shadow-sm)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-500)}
+h1,h2,h3,h4{line-height:1.25;letter-spacing:-.02em;margin:0}
+.hero h1{font-size:clamp(38px,8vw,64px);font-weight:800;margin:20px 0}
+.hero h1 .grad{background:linear-gradient(120deg,var(--primary-600),var(--primary-500),var(--accent-500));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(16px,3.6vw,20px);color:var(--text-muted);max-width:560px;margin:0 0 28px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+.hero-art{display:grid;place-items:center}
+.art-canvas{position:relative;width:100%;max-width:420px;aspect-ratio:1/1}
+.art-circle{position:absolute;inset:8%;border-radius:50%;background:linear-gradient(150deg,#eef2ff,#e0e7ff);border:1px solid #fff;box-shadow:var(--shadow-lg)}
+.art-central{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--primary-600),var(--primary-500));color:#fff;display:grid;place-items:center;font-size:40px;box-shadow:0 16px 40px rgba(79,70,229,.4)}
+.art-node{position:absolute;width:64px;height:64px;border-radius:18px;background:#fff;display:grid;place-items:center;font-size:30px;box-shadow:var(--shadow);border:1px solid var(--slate-100)}
+.n1{top:4%;left:16%}.n2{top:14%;right:4%}.n3{bottom:14%;left:2%}.n4{bottom:2%;right:14%}
+
+/* ========== 统计条 ========== */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:32px 0}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;text-align:center;box-shadow:var(--shadow-sm)}
+.stat .num{font-size:32px;font-weight:800;color:var(--primary-700)}
+.stat .label{font-size:13px;color:var(--text-subtle);margin-top:2px}
+
+/* ========== 通用 section ========== */
+.section{padding:72px 0}
+.section-head{text-align:center;max-width:640px;margin:0 auto 40px}
+.section-tag{color:var(--primary-600);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+.section-head h2{font-size:clamp(28px,6vw,42px);font-weight:800;margin:10px 0 12px}
+.section-head p{color:var(--text-muted);font-size:17px;margin:0}
+.section-soft{background:var(--bg-soft)}
+
+/* ========== 卡片网格 ========== */
+.grid{display:grid;grid-template-columns:1fr;gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.card-cover{height:140px;display:grid;place-items:center;font-size:56px;position:relative;color:#fff}
+.card-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.08))}
+.cat-tag{position:absolute;top:12px;right:12px;z-index:1;background:rgba(255,255,255,.92);color:var(--slate-700);font-size:12px;font-weight:700;padding:5px 12px;border-radius:var(--radius-full)}
+.card-body{padding:20px}
+.card-body h3{font-size:19px;font-weight:700;margin-bottom:8px}
+.card-body p{color:var(--text-muted);font-size:14px;margin:0 0 16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:44px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tag{font-size:12px;color:var(--primary-700);background:var(--primary-50);padding:4px 10px;border-radius:var(--radius-full)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.members{font-size:13px;color:var(--text-subtle);display:flex;align-items:center;gap:6px}
+
+/* ========== 步骤 ========== */
+.steps{display:grid;grid-template-columns:1fr;gap:20px;counter-reset:step}
+.step{text-align:center;padding:28px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);position:relative}
+.step::before{counter-increment:step;content:counter(step);position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:36px;height:36px;border-radius:50%;background:var(--primary-600);color:#fff;font-weight:700;display:grid;place-items:center;box-shadow:0 6px 14px rgba(79,70,229,.3)}
+.step .ico{font-size:36px;margin:6px 0 10px}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{color:var(--text-muted);font-size:14px;margin:0}
+
+/* ========== 关于/服务 ========== */
+.split{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+.why-list{display:grid;gap:16px;margin-top:24px}
+.why{display:flex;gap:14px;align-items:flex-start}
+.why .ico{flex:0 0 44px;height:44px;border-radius:12px;background:var(--primary-50);display:grid;place-items:center;font-size:22px}
+.why h4{font-size:16px;margin-bottom:2px}
+.why p{margin:0;color:var(--text-muted);font-size:14px}
+.feature{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s}
+.feature:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.feature .ico{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--primary-50),var(--accent-400));display:grid;place-items:center;font-size:26px;margin-bottom:16px}
+.feature h3{font-size:19px;margin-bottom:8px}
+.feature p{color:var(--text-muted);font-size:14px;margin:0}
+
+/* ========== 表单 ========== */
+.form-card{max-width:560px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow)}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+.input,.textarea,.select{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;background:#fff;color:var(--text);font-size:15px;transition:border-color .2s,box-shadow .2s}
+.input:focus,.textarea:focus,.select:focus{outline:none;border-color:var(--primary-500);box-shadow:0 0 0 4px var(--primary-50)}
+.textarea{min-height:110px;resize:vertical}
+.field-error{color:var(--error);font-size:13px;margin-top:6px;min-height:18px}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:40px}
+.contact-info{display:grid;gap:18px}
+.info-item{display:flex;gap:14px;align-items:flex-start}
+.info-item .ico{flex:0 0 48px;height:48px;border-radius:14px;background:var(--primary-50);display:grid;place-items:center;font-size:22px}
+.info-item h4{margin:2px 0 2px;font-size:16px}
+.info-item p{margin:0;color:var(--text-muted);font-size:14px}
+
+/* ========== 筛选栏 ========== */
+.toolbar{display:flex;flex-direction:column;gap:14px;margin-bottom:28px}
+.search-wrap{position:relative;flex:1}
+.search-wrap .input{padding-left:44px}
+.search-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--text-subtle)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--border);background:#fff;color:var(--text-muted);padding:8px 16px;border-radius:var(--radius-full);font-size:14px;font-weight:600;transition:all .2s}
+.chip:hover{border-color:var(--primary-300,#a5b4fc)}
+.chip.active{background:var(--primary-600);color:#fff;border-color:var(--primary-600)}
+.empty{text-align:center;padding:64px 20px;color:var(--text-subtle)}
+.empty .ico{font-size:56px;margin-bottom:12px}
+
+/* ========== 活动列表 ========== */
+.event{display:grid;grid-template-columns:1fr;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+.event-date{flex:0 0 auto;background:linear-gradient(135deg,var(--primary-600),var(--primary-500));color:#fff;padding:20px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.event-date .d{font-size:30px;font-weight:800;line-height:1}
+.event-date .m{font-size:12px;opacity:.9;margin-top:4px;text-transform:uppercase}
+.event-body{padding:20px}
+.event-body .meta{font-size:13px;color:var(--primary-600);font-weight:600;margin-bottom:6px}
+.event-body h3{font-size:18px;margin-bottom:8px}
+.event-body p{color:var(--text-muted);font-size:14px;margin:0 0 14px}
+
+/* ========== 模态框 ========== */
+.modal-mask{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.modal-mask.open{display:flex}
+.modal{background:#fff;width:100%;max-width:460px;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:28px;position:relative;animation:modalIn .25s ease;max-height:90vh;overflow-y:auto}
+@keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border:none;background:var(--slate-100);border-radius:10px;font-size:20px;color:var(--text-muted);display:grid;place-items:center}
+.modal h2{font-size:24px;margin-bottom:6px}
+.modal .sub{color:var(--text-muted);font-size:14px;margin:0 0 22px}
+.tabs{display:flex;gap:4px;background:var(--slate-100);padding:4px;border-radius:12px;margin-bottom:20px}
+.tab{flex:1;padding:9px;border:none;background:transparent;border-radius:9px;font-weight:600;font-size:14px;color:var(--text-muted);transition:all .2s}
+.tab.active{background:#fff;color:var(--primary-700);box-shadow:var(--shadow-sm)}
+.divider{display:flex;align-items:center;gap:12px;color:var(--text-subtle);font-size:12px;margin:20px 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--border)}
+.wechat-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#07c160;color:#fff;border:none;border-radius:12px;padding:12px;font-weight:600;min-height:44px;transition:transform .2s,background .2s}
+.wechat-btn:hover{background:#06ad56;transform:translateY(-2px)}
+.code-row{display:flex;gap:10px}
+.code-row .input{flex:1}
+.code-btn{white-space:nowrap;padding:0 16px;border:1.5px solid var(--primary-600);background:var(--primary-50);color:var(--primary-700);border-radius:12px;font-weight:600;font-size:13px;min-width:110px}
+.code-btn:disabled{opacity:.6}
+
+/* ========== 个人中心 ========== */
+.profile-head{display:flex;align-items:center;gap:18px;padding:24px;background:linear-gradient(135deg,var(--primary-600),var(--primary-500));color:#fff;border-radius:var(--radius-lg);margin-bottom:24px}
+.profile-avatar{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:26px;overflow:hidden;flex:0 0 auto;border:3px solid rgba(255,255,255,.5)}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-head h2{font-size:22px}
+.profile-head p{margin:2px 0 0;opacity:.9;font-size:14px}
+.notice{padding:12px 16px;border-radius:12px;font-size:14px;margin-bottom:16px;display:none}
+.notice.show{display:block}
+.notice.ok{background:#dcfce7;color:#166534}
+.notice.err{background:#fee2e2;color:#991b1b}
+.notice.info{background:var(--primary-50);color:var(--primary-700)}
+
+/* ========== Toast ========== */
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--slate-900);color:#fff;padding:14px 22px;border-radius:12px;box-shadow:var(--shadow-lg);font-size:14px;font-weight:500;z-index:300;opacity:0;pointer-events:none;transition:all .3s ease;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{background:#15803d}.toast.err{background:#b91c1c}
+
+/* ========== 页脚 ========== */
+.footer{background:var(--slate-900);color:var(--slate-300);padding:56px 0 28px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:32px;margin-bottom:36px}
+.footer .logo{color:#fff}
+.footer .logo-mark{background:linear-gradient(135deg,var(--accent-500),var(--accent-400))}
+.footer p{color:var(--slate-400);font-size:14px;max-width:320px}
+.footer h4{color:#fff;font-size:15px;margin-bottom:14px}
+.footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.footer a{color:var(--slate-400);font-size:14px}
+.footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid var(--slate-700);padding-top:22px;text-align:center;color:var(--slate-400);font-size:13px}
+
+/* ========== 响应式断点 ========== */
+@media(min-width:576px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr);gap:32px}
+  .event{grid-template-columns:96px 1fr}
+}
+@media(min-width:768px){
+  .nav-menu{display:flex}
+  .nav-toggle{display:none}
+  .hero{padding:96px 0 104px}
+  .hero-inner{grid-template-columns:1.1fr .9fr}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .split{grid-template-columns:1fr 1fr}
+  .feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .toolbar{flex-direction:row;align-items:center}
+  .footer-grid{grid-template-columns:2fr 1fr 1fr}
+}
+@media(min-width:992px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<!-- 导航 -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="#home" data-nav="home"><span class="logo-mark">同</span>同频</a>
+    <nav class="nav-menu" aria-label="主导航">
+      <a href="#home" data-nav="home">首页</a>
+      <a href="#clubs" data-nav="clubs">社团广场</a>
+      <a href="#events" data-nav="events">活动</a>
+      <a href="#about" data-nav="about">关于我们</a>
+      <a href="#service" data-nav="service">服务</a>
+      <a href="#contact" data-nav="contact">联系我们</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="user-chip" id="userChip"><span class="avatar" id="navAvatar">—</span><span id="navName">同学</span></div>
+      <button class="btn btn-primary btn-sm" id="loginBtn">登录 / 注册</button>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" data-nav="home">首页</a>
+    <a href="#clubs" data-nav="clubs">社团广场</a>
+    <a href="#events" data-nav="events">活动</a>
+    <a href="#about" data-nav="about">关于我们</a>
+    <a href="#service" data-nav="service">服务</a>
+    <a href="#contact" data-nav="contact">联系我们</a>
+    <a href="#profile" data-nav="profile" id="mobileProfile" style="display:none">个人中心</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ========== 首页 ========== -->
+<section class="page active" id="page-home">
+  <div class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="badge"><span class="dot"></span> 让每一种热爱都被看见</span>
+        <h1>在校园，找到<br><span class="grad">同频的伙伴</span></h1>
+        <p class="lead">摄影、跑步、AI、公益、音乐……加入感兴趣的社团，参加精彩活动，和志同道合的人一起，把大学生活过成想要的样子。</p>
+        <div class="hero-btns">
+          <a href="#clubs" data-nav="clubs" class="btn btn-primary">探索社团 →</a>
+          <a href="#about" data-nav="about" class="btn btn-outline">了解同频</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-canvas">
+          <div class="art-circle"></div>
+          <div class="art-central">同频</div>
+          <div class="art-node n1">📷</div>
+          <div class="art-node n2">🏃</div>
+          <div class="art-node n3">🤖</div>
+          <div class="art-node n4">🌱</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stats" id="heroStats">
+      <div class="stat"><div class="num" data-count="8">0</div><div class="label">活跃社团</div></div>
+      <div class="stat"><div class="num" data-count="5">0</div><div class="label">精彩活动</div></div>
+      <div class="stat"><div class="num" data-count="1200" data-plus="+">0</div><div class="label">同频伙伴</div></div>
+      <div class="stat"><div class="num" data-count="98" data-suffix="%">0</div><div class="label">好评度</div></div>
+    </div>
+  </div>
+
+  <div class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">热门社团</span>
+        <h2>找到属于你的圈子</h2>
+        <p>从兴趣出发，遇见一群有趣的人</p>
+      </div>
+      <div class="grid" id="homeClubs"></div>
+      <div style="text-align:center;margin-top:32px"><a href="#clubs" data-nav="clubs" class="btn btn-outline">查看全部社团 →</a></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">如何参与</span>
+        <h2>三步，开启你的社团之旅</h2>
+        <p>简单几步，就能融入热闹的校园社区</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="ico">🔍</div><h3>发现兴趣</h3><p>浏览社团广场，按分类和关键词找到心动社团</p></div>
+        <div class="step"><div class="ico">🙋</div><h3>申请加入</h3><p>登录账号，一键申请加入，成为社团大家庭一员</p></div>
+        <div class="step"><div class="ico">🎉</div><h3>一起成长</h3><p>参与活动、结识伙伴，让热爱发光发热</p></div>
+        <div class="step"><div class="ico">✨</div><h3>收获友谊</h3><p>和同频的人一起创造属于你的校园记忆</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 社团广场 ========== -->
+<section class="page" id="page-clubs">
+  <div class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">社团广场</span>
+        <h2>总有一个社团为你而设</h2>
+        <p>浏览、搜索、加入，遇见和你一样热爱生活的人</p>
+      </div>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+          <input class="input" type="search" id="clubSearch" placeholder="搜索社团名称、标签或关键词…" aria-label="搜索社团">
+        </div>
+        <div class="chips" id="categoryChips">
+          <button class="chip active" data-cat="全部">全部</button>
+          <button class="chip" data-cat="文艺">文艺</button>
+          <button class="chip" data-cat="体育">体育</button>
+          <button class="chip" data-cat="科技">科技</button>
+          <button class="chip" data-cat="公益">公益</button>
+          <button class="chip" data-cat="娱乐">娱乐</button>
+        </div>
+      </div>
+      <div class="grid" id="allClubs"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 活动 ========== -->
+<section class="page" id="page-events">
+  <div class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">精彩活动</span>
+        <h2>近期活动一览</h2>
+        <p>总有下一场相遇，值得你期待</p>
+      </div>
+      <div class="grid" style="gap:16px" id="eventList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 关于我们 ========== -->
+<section class="page" id="page-about">
+  <div class="section">
+    <div class="container">
+      <div class="section-head"><span class="section-tag">关于我们</span><h2>让热爱，成为校园的日常</h2><p>同频，一个为校园社团而生的交友平台</p></div>
+      <div class="split">
+        <div>
+          <h2 style="font-size:clamp(26px,5vw,36px);font-weight:800;margin-bottom:16px">我们相信，<br>有趣的灵魂终会相遇</h2>
+          <p style="color:var(--text-muted);font-size:17px">大学是探索自我、发现热爱的黄金时光。然而社团信息分散、招新渠道有限，很多同学错过了本该精彩的高光时刻。同频希望打破这些信息壁垒，让每一个社团都能被看见，让每一位同学都能找到属于自己的圈子。</p>
+          <div class="why-list">
+            <div class="why"><div class="ico">🎯</div><div><h4>精准匹配</h4><p>按兴趣分类与关键词，快速找到与你同频的社团</p></div></div>
+            <div class="why"><div class="ico">🤝</div><div><h4>真实连接</h4><p>登录认证，让每一次加入与相遇都真实可信</p></div></div>
+            <div class="why"><div class="ico">🌈</div><div><h4>多元包容</h4><p>文艺、体育、科技、公益，每一种热爱都值得尊重</p></div></div>
+          </div>
+        </div>
+        <div class="art-canvas" aria-hidden="true" style="max-width:380px">
+          <div class="art-circle"></div>
+          <div class="art-central" style="background:linear-gradient(135deg,var(--accent-500),var(--accent-400))">💫</div>
+          <div class="art-node n1">🎨</div><div class="art-node n2">📚</div><div class="art-node n3">⚽</div><div class="art-node n4">🤖</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 服务 ========== -->
+<section class="page" id="page-service">
+  <div class="section section-soft">
+    <div class="container">
+      <div class="section-head"><span class="section-tag">我们的服务</span><h2>为社团与同学赋能</h2><p>从发现到融入，全程陪伴</p></div>
+      <div class="feature-grid grid">
+        <div class="feature"><div class="ico">📣</div><h3>社团展示与招新</h3><p>为社团打造专属展示空间，发布招新信息，让更多同学了解你的社团文化。</p></div>
+        <div class="feature"><div class="ico">🗓️</div><h3>活动发布与管理</h3><p>轻松发布活动、展示日程，帮助社团高效组织每一次精彩的聚会。</p></div>
+        <div class="feature"><div class="ico">🔎</div><h3>兴趣搜索匹配</h3><p>通过分类、标签和关键词搜索，快速找到与你兴趣契合的社团与伙伴。</p></div>
+        <div class="feature"><div class="ico">👤</div><h3>个人主页与资料</h3><p>完善个人资料、上传头像，展示真实的自己，让志同道合的人更容易找到你。</p></div>
+        <div class="feature"><div class="ico">💬</div><h3>留言与互动</h3><p>通过留言板与平台沟通建议，社团与同学之间建立更紧密的联系。</p></div>
+        <div class="feature"><div class="ico">☁️</div><h3>云端数据安全</h3><p>基于云端数据库与存储，数据安全可靠，跨设备随时访问你的信息。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 联系我们 ========== -->
+<section class="page" id="page-contact">
+  <div class="section">
+    <div class="container">
+      <div class="section-head"><span class="section-tag">联系我们</span><h2>我们很想听听你的声音</h2><p>有任何建议、问题或合作意向，欢迎留言</p></div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="info-item"><div class="ico">📍</div><div><h4>地址</h4><p>大学城创新创业中心 A 座</p></div></div>
+          <div class="info-item"><div class="ico">📧</div><div><h4>邮箱</h4><p>hello@tongpin.campus</p></div></div>
+          <div class="info-item"><div class="ico">🕐</div><div><h4>服务时间</h4><p>周一至周五 9:00 - 18:00</p></div></div>
+          <div class="info-item"><div class="ico">💬</div><div><h4>官方社群</h4><p>加入用户交流群，第一时间获取更新</p></div></div>
+        </div>
+        <form class="form-card" id="contactForm" style="margin:0">
+          <div class="field"><label for="cName">你的称呼</label><input class="input" id="cName" placeholder="怎么称呼你？" required></div>
+          <div class="field"><label for="cContact">联系方式</label><input class="input" id="cContact" placeholder="邮箱或手机号" required></div>
+          <div class="field"><label for="cSubject">主题</label><input class="input" id="cSubject" placeholder="留言主题" required></div>
+          <div class="field"><label for="cContent">留言内容</label><textarea class="textarea" id="cContent" placeholder="写下你想说的话…" required></textarea></div>
+          <div class="field-error" id="contactErr"></div>
+          <button class="btn btn-primary btn-block" type="submit" id="contactSubmit">发送留言</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 个人中心 ========== -->
+<section class="page" id="page-profile">
+  <div class="section">
+    <div class="container">
+      <div class="profile-head">
+        <div class="profile-avatar" id="profileAvatar">—</div>
+        <div><h2 id="profileName">同学</h2><p id="profileMeta">完善资料，认识更多同频伙伴</p></div>
+      </div>
+      <div class="notice" id="profileNotice"></div>
+      <div class="contact-grid">
+        <form class="form-card" id="profileForm" style="margin:0">
+          <h3 style="margin-bottom:20px">编辑个人资料</h3>
+          <div class="field"><label for="pName">昵称</label><input class="input" id="pName" placeholder="你的昵称"></div>
+          <div class="field"><label for="pSchool">学校</label><input class="input" id="pSchool" placeholder="所在学校"></div>
+          <div class="field"><label for="pMajor">专业</label><input class="input" id="pMajor" placeholder="所学专业"></div>
+          <div class="field"><label for="pBio">自我介绍</label><textarea class="textarea" id="pBio" placeholder="简单介绍一下自己吧"></textarea></div>
+          <div class="field"><label for="pInterests">兴趣标签</label><input class="input" id="pInterests" placeholder="用逗号分隔，如：摄影, 跑步, AI"></div>
+          <button class="btn btn-primary btn-block" type="submit" id="profileSubmit">保存资料</button>
+        </form>
+        <div>
+          <div class="form-card" style="margin:0 0 20px">
+            <h3 style="margin-bottom:8px">上传头像</h3>
+            <p style="color:var(--text-muted);font-size:14px;margin:0 0 16px">图片将安全存储在云端，仅你自己可管理。</p>
+            <input type="file" id="avatarFile" accept="image/*" class="sr-only">
+            <button class="btn btn-outline btn-block" type="button" id="avatarBtn">选择图片上传</button>
+          </div>
+          <div class="form-card" style="margin:0">
+            <h3 style="margin-bottom:12px">我加入的社团</h3>
+            <div id="myClubs"><p style="color:var(--text-subtle);font-size:14px">还没有加入社团，去广场逛逛吧～</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 页脚 -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><a class="logo" href="#home"><span class="logo-mark">同</span>同频</a><p>让每一种热爱都被看见。发现社团，结识同好，一起把校园生活过得闪闪发光。</p></div>
+      <div><h4>快速导航</h4><ul><li><a href="#home" data-nav="home">首页</a></li><li><a href="#clubs" data-nav="clubs">社团广场</a></li><li><a href="#events" data-nav="events">活动</a></li><li><a href="#contact" data-nav="contact">联系我们</a></li></ul></div>
+      <div><h4>关于</h4><ul><li><a href="#about" data-nav="about">关于我们</a></li><li><a href="#service" data-nav="service">我们的服务</a></li><li><a href="#profile" data-nav="profile">个人中心</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 同频 · 校园社团交友平台　|　用心连接每一份热爱</div>
+  </div>
+</footer>
+
+<!-- 登录模态框 -->
+<div class="modal-mask" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="modal">
+    <button class="modal-close" id="loginClose" aria-label="关闭">×</button>
+    <h2 id="loginTitle">欢迎来到同频</h2>
+    <p class="sub">登录后即可加入社团、报名活动、认识同好</p>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="phone" role="tab">手机号登录</button>
+      <button class="tab" data-tab="wechat" role="tab">微信登录</button>
+    </div>
+    <div id="tab-phone">
+      <div class="field"><label for="phoneInput">手机号</label><input class="input" id="phoneInput" type="tel" inputmode="numeric" placeholder="请输入 11 位手机号" autocomplete="tel"></div>
+      <div class="field-error" id="phoneErr"></div>
+      <div class="field"><label for="codeInput">验证码</label><div class="code-row"><input class="input" id="codeInput" type="text" inputmode="numeric" placeholder="6 位验证码" maxlength="6"><button class="code-btn" type="button" id="sendCodeBtn">获取验证码</button></div></div>
+      <button class="btn btn-primary btn-block" id="phoneLoginBtn">登录 / 注册</button>
+    </div>
+    <div id="tab-wechat" style="display:none">
+      <button class="wechat-btn" id="wechatLoginBtn"><span style="font-size:20px">💬</span> 使用微信登录</button>
+      <p style="color:var(--text-subtle);font-size:13px;text-align:center;margin-top:14px">将跳转微信授权页面完成登录</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 云 SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script>
+/* ================= 云客户端初始化 ================= */
+const PUB = {
+  endpoint: "https://campus-club-90988.app.workbuddy.host",
+  oauthRelayBaseUrl: "https://www.workbuddy.cn/v2/as/genie-baas/oauth",
+  publishableKey: "wbpk_ccA0KBRDGeF6yuwISiwPmb_aJD6eA1tb7K6uFSxwvlmqJP6UgR0ZLp1"
+};
+const cloud = WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: PUB.endpoint,
+  oauthRelayBaseUrl: PUB.oauthRelayBaseUrl,
+  publishableKey: PUB.publishableKey
+});
+
+/* ================= 统一 API 接口层 ================= */
+const API = {
+  async getSession(){ return cloud.auth.getSession(); },
+  async sendPhoneCode(phone){ return cloud.auth.sendOtp({ phone }); },
+  async verifyPhone(phone, verificationId, isExistingUser, token){
+    return cloud.auth.verifyOtp({ phone, verificationId, isExistingUser, token });
+  },
+  async wechatLogin(){
+    return cloud.auth.signInWithOAuth({ provider:'wechat', redirectTo: location.origin });
+  },
+  async handleAuthCallback(){
+    const url = new URL(location.href);
+    if(!url.searchParams.has('code') && !url.searchParams.has('error')) return false;
+    const provider = url.searchParams.get('provider');
+    if(provider !== 'wechat' && provider !== 'workbuddy'){
+      toast('授权回调缺少有效的登录方式','err'); return true;
+    }
+    const handler = provider === 'wechat' ? cloud.auth.handleWechatWebCallback : cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler !== 'function'){ toast('登录组件加载异常，请刷新重试','err'); return true; }
+    const { data:session, error } = await handler.call(cloud.auth);
+    if(error){ toast(error.message || '登录失败','err'); return true; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    if(session){ toast('登录成功，欢迎回来！','ok'); await refreshUser(); }
+    return true;
+  },
+  async signOut(){ return cloud.auth.signOut(); },
+  async listClubs(){
+    return cloud.database.from('clubs').select('*').order('member_count',{ascending:false});
+  },
+  async listActivities(){
+    return cloud.database.from('activities').select('*').order('created_at',{ascending:false});
+  },
+  async getMyProfile(uid){
+    return cloud.database.from('profiles').select('*').eq('id',uid).maybeSingle();
+  },
+  async upsertProfile(data){
+    return cloud.database.from('profiles').upsert(data).select();
+  },
+  async joinClub(clubId, clubName, userName){
+    return cloud.database.from('memberships').insert({club_id:clubId,user_name:userName});
+  },
+  async leaveClub(clubId, uid){
+    return cloud.database.from('memberships').delete().eq('club_id',clubId).eq('user_id',uid);
+  },
+  async myMemberships(uid){
+    return cloud.database.from('memberships').select('*').eq('user_id',uid);
+  },
+  async submitMessage(data){
+    return cloud.database.from('messages').insert(data);
+  },
+  async uploadAvatar(uid, file){
+    const path = cloud.storage.userPath(uid, `avatars/${crypto.randomUUID()}.${file.name.split('.').pop()||'png'}`);
+    const up = await cloud.storage.upload(path, file, {contentType:file.type, upsert:true});
+    if(up.error) throw up.error;
+    const signed = await cloud.storage.createSignedUrl(path, 3600);
+    if(signed.error) throw signed.error;
+    return { path, url: signed.data };
+  }
+};
+
+/* ================= 全局状态 ================= */
+let currentUser = null;
+let clubsData = [], activitiesData = [];
+let pendingOtp = null;
+let codeTimer = null;
+
+const GRADIENTS = [
+  'linear-gradient(135deg,#6366f1,#8b5cf6)','linear-gradient(135deg,#f59e0b,#f97316)',
+  'linear-gradient(135deg,#10b981,#059669)','linear-gradient(135deg,#3b82f6,#6366f1)',
+  'linear-gradient(135deg,#ec4899,#f43f5e)','linear-gradient(135deg,#8b5cf6,#a855f7)',
+  'linear-gradient(135deg,#14b8a6,#0ea5e9)','linear-gradient(135deg,#f59e0b,#eab308)'
+];
+const CAT_EMOJI = {'文艺':'🎨','体育':'⚽','科技':'🤖','公益':'🌱','娱乐':'🎮','其他':'✨'};
+
+/* ================= 工具函数 ================= */
+function toast(msg, type=''){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.className = 'toast show '+type;
+  clearTimeout(el._t); el._t = setTimeout(()=>el.className='toast',3000);
+}
+function escapeHtml(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function initials(name){ return name ? name.slice(0,1).toUpperCase() : '同'; }
+function grad(i){ return GRADIENTS[i % GRADIENTS.length]; }
+function showNotice(id, msg, type){
+  const el=document.getElementById(id); el.textContent=msg; el.className='notice show '+type;
+}
+
+/* ================= 路由 ================= */
+const PAGES=['home','clubs','events','about','service','contact','profile'];
+function navigate(page){
+  if(!PAGES.includes(page)) page='home';
+  if(page==='profile' && !currentUser){ openLogin(); page='home'; }
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page)?.classList.add('active');
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===page));
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('navToggle').setAttribute('aria-expanded','false');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-nav]');
+  if(a){ e.preventDefault(); navigate(a.dataset.nav); if(location.hash!=='#'+a.dataset.nav) history.pushState(null,'','#'+a.dataset.nav); }
+});
+document.getElementById('navToggle').addEventListener('click',function(){
+  const m=document.getElementById('mobileMenu'); const open=m.classList.toggle('open');
+  this.setAttribute('aria-expanded',String(open));
+});
+window.addEventListener('popstate',()=>navigate((location.hash||'#home').slice(1)));
+
+/* ================= 渲染社团/活动 ================= */
+function clubCard(c,i){
+  const joined = !!c._joined;
+  return `<article class="card">
+    <div class="card-cover" style="background:${grad(i)}"><span class="cat-tag">${escapeHtml(c.category||'社团')}</span>${CAT_EMOJI[c.category]||'✨'}</div>
+    <div class="card-body">
+      <h3>${escapeHtml(c.name)}</h3>
+      <p>${escapeHtml(c.description)}</p>
+      <div class="tags">${(c.tags||[]).slice(0,3).map(t=>`<span class="tag"># ${escapeHtml(t)}</span>`).join('')}</div>
+      <div class="card-foot">
+        <span class="members">👥 ${c.member_count||0} 成员</span>
+        <button class="btn ${joined?'btn-outline':'btn-primary'} btn-sm" data-join="${c.id}" ${joined?'data-leave="1"':''}>${joined?'已加入 ✓':'申请加入'}</button>
+      </div>
+    </div>
+  </article>`;
+}
+function renderHomeClubs(){
+  document.getElementById('homeClubs').innerHTML = clubsData.slice(0,4).map(clubCard).join('');
+}
+function renderAllClubs(filter='', cat='全部'){
+  const kw=filter.trim().toLowerCase();
+  const list=clubsData.filter(c=>{
+    const catOk = cat==='全部'||c.category===cat;
+    const hay=(c.name+' '+(c.tags||[]).join(' ')+' '+(c.description||'')).toLowerCase();
+    return catOk && (!kw||hay.includes(kw));
+  });
+  const box=document.getElementById('allClubs');
+  box.innerHTML = list.length ? list.map(clubCard).join('') : '<div class="empty" style="grid-column:1/-1"><div class="ico">🔍</div><p>没有找到符合条件的社团，换个关键词试试～</p></div>';
+}
+function eventCard(ev,i){
+  const d=new Date(ev.event_time||Date.now());
+  const mm=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];
+  return `<article class="event">
+    <div class="event-date"><div class="d">${String(d.getDate()).padStart(2,'0')}</div><div class="m">${mm}</div></div>
+    <div class="event-body">
+      <div class="meta">📍 ${escapeHtml(ev.location||'地点待定')}　·　${escapeHtml((ev.event_time||'').slice(5,16).replace('T',' '))}</div>
+      <h3>${escapeHtml(ev.title)}</h3>
+      <p>${escapeHtml(ev.description)}</p>
+      <span class="members">🙋 ${ev.signup_count||0} 人已报名</span>
+    </div>
+  </article>`;
+}
+function renderEvents(){ document.getElementById('eventList').innerHTML = activitiesData.map(eventCard).join(''); }
+
+/* ================= 数据加载 ================= */
+async function loadData(){
+  const [c,a]=await Promise.all([API.listClubs(),API.listActivities()]);
+  if(!c.error) clubsData=c.data||[];
+  if(!a.error) activitiesData=a.data||[];
+  renderHomeClubs(); renderAllClubs(); renderEvents();
+  animateStats();
+}
+function animateStats(){
+  document.querySelectorAll('#heroStats .num').forEach(el=>{
+    const target=+el.dataset.count, plus=el.dataset.plus||'', suf=el.dataset.suffix||'';
+    let cur=0; const step=Math.max(1,Math.floor(target/40));
+    const t=setInterval(()=>{ cur+=step; if(cur>=target){cur=target;clearInterval(t);} el.textContent=cur.toLocaleString()+plus+suf; },30);
+  });
+}
+
+/* ================= 登录态 ================= */
+async function refreshUser(){
+  const {data:session,error}=await API.getSession();
+  currentUser = (!error&&session)?session.user:null;
+  renderUser();
+  if(currentUser) await loadMyData();
+  return currentUser;
+}
+function renderUser(){
+  const chip=document.getElementById('userChip');
+  const loginBtn=document.getElementById('loginBtn');
+  const mobileProfile=document.getElementById('mobileProfile');
+  if(currentUser){
+    chip.style.display='flex'; loginBtn.style.display='none'; mobileProfile.style.display='block';
+    const name=currentUser.name||sessionStorage.getItem('tp_name')||'同学';
+    document.getElementById('navName').textContent=name;
+    const av=sessionStorage.getItem('tp_avatar');
+    document.getElementById('navAvatar').innerHTML=av?`<img src="${av}" alt="">`:initials(name);
+    chip.onclick=()=>navigate('profile');
+  }else{
+    chip.style.display='none'; loginBtn.style.display='inline-flex'; mobileProfile.style.display='none';
+  }
+}
+async function loadMyData(){
+  if(!currentUser) return;
+  const uid=currentUser.id;
+  const [prof,mems]=await Promise.all([API.getMyProfile(uid),API.myMemberships(uid)]);
+  if(!prof.error&&prof.data){
+    const p=prof.data;
+    document.getElementById('pName').value=p.display_name||'';
+    document.getElementById('pSchool').value=p.school||'';
+    document.getElementById('pMajor').value=p.major||'';
+    document.getElementById('pBio').value=p.bio||'';
+    document.getElementById('pInterests').value=(p.interests||[]).join(', ');
+    document.getElementById('profileName').textContent=p.display_name||'同学';
+    document.getElementById('profileMeta').textContent=[p.school,p.major].filter(Boolean).join(' · ')||'完善资料，认识更多同频伙伴';
+    const av=p.avatar_path?sessionStorage.getItem('tp_avatar'):null;
+    document.getElementById('profileAvatar').innerHTML=av?`<img src="${av}" alt="头像">`:initials(p.display_name||'同学');
+  }
+  const myIds=new Set((mems.data||[]).map(m=>m.club_id));
+  clubsData.forEach(c=>c._joined=myIds.has(c.id));
+  renderHomeClubs(); renderAllClubs(
+    document.getElementById('clubSearch').value,
+    document.querySelector('#categoryChips .chip.active')?.dataset.cat||'全部'
+  );
+  const myList=(mems.data||[]);
+  const myClubsBox=document.getElementById('myClubs');
+  if(myList.length){
+    myClubsBox.innerHTML='<ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">'+myList.map(m=>{
+      const c=clubsData.find(x=>x.id===m.club_id);
+      return `<li style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--slate-50);border-radius:10px;font-size:14px"><span>✨ ${escapeHtml(c?.name||('社团 #'+m.club_id))}</span><button class="btn btn-ghost btn-sm" data-leaveclub="${m.club_id}">退出</button></li>`;
+    }).join('')+'</ul>';
+  }
+}
+
+/* ================= 登录交互 ================= */
+const loginModal=document.getElementById('loginModal');
+function openLogin(){ loginModal.classList.add('open'); }
+function closeLogin(){ loginModal.classList.remove('open'); }
+document.getElementById('loginBtn').addEventListener('click',openLogin);
+document.getElementById('loginClose').addEventListener('click',closeLogin);
+loginModal.addEventListener('click',e=>{ if(e.target===loginModal) closeLogin(); });
+document.querySelectorAll('.tabs .tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs .tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById('tab-phone').style.display=t.dataset.tab==='phone'?'block':'none';
+  document.getElementById('tab-wechat').style.display=t.dataset.tab==='wechat'?'block':'none';
+}));
+document.getElementById('phoneInput').addEventListener('input',()=>document.getElementById('phoneErr').textContent='');
+
+document.getElementById('sendCodeBtn').addEventListener('click',async function(){
+  const phone=document.getElementById('phoneInput').value.trim();
+  if(!/^1\d{10}$/.test(phone)){ document.getElementById('phoneErr').textContent='请输入正确的 11 位手机号'; return; }
+  const btn=this; btn.disabled=true; btn.textContent='发送中…';
+  const sent=await API.sendPhoneCode(phone);
+  btn.disabled=false;
+  if(sent.error){ toast(sent.error.message||'验证码发送失败','err'); btn.textContent='重新获取'; return; }
+  pendingOtp={phone,verificationId:sent.data.verificationId,isExistingUser:sent.data.isExistingUser};
+  toast('验证码已发送，请注意查收','ok');
+  let sec=60; btn.textContent=`${sec}s 后重发`; btn.disabled=true;
+  clearInterval(codeTimer);
+  codeTimer=setInterval(()=>{ sec--; if(sec<=0){clearInterval(codeTimer);btn.disabled=false;btn.textContent='重新获取';}else btn.textContent=`${sec}s 后重发`; },1000);
+});
+document.getElementById('phoneLoginBtn').addEventListener('click',async function(){
+  const code=document.getElementById('codeInput').value.trim();
+  if(!pendingOtp){ toast('请先获取验证码','err'); return; }
+  if(!/^\d{6}$/.test(code)){ toast('请输入 6 位验证码','err'); return; }
+  const btn=this; btn.disabled=true; btn.textContent='登录中…';
+  const res=await API.verifyPhone(pendingOtp.phone,pendingOtp.verificationId,pendingOtp.isExistingUser,code);
+  btn.disabled=false; btn.textContent='登录 / 注册';
+  if(res.error){ toast(res.error.message||'验证码错误','err'); return; }
+  pendingOtp=null; closeLogin(); await refreshUser(); toast('登录成功，欢迎来到同频！','ok');
+});
+document.getElementById('wechatLoginBtn').addEventListener('click',async function(){
+  const btn=this; btn.disabled=true;
+  const {data,error}=await API.wechatLogin();
+  if(error){ toast(error.message||'微信登录暂不可用','err'); btn.disabled=false; return; }
+  location.assign(data.url);
+});
+
+/* ================= 加入社团 ================= */
+document.addEventListener('click',async e=>{
+  const joinBtn=e.target.closest('[data-join]');
+  if(!joinBtn) return;
+  if(!currentUser){ openLogin(); return; }
+  const id=+joinBtn.dataset.join, leaving=joinBtn.dataset.leave==='1';
+  const c=clubsData.find(x=>x.id===id);
+  joinBtn.disabled=true;
+  if(leaving){
+    const {error}=await API.leaveClub(id,currentUser.id);
+    if(error){ toast('操作失败：'+error.message,'err'); joinBtn.disabled=false; return; }
+    toast('已退出社团','ok');
+  }else{
+    const name=currentUser.name||sessionStorage.getItem('tp_name')||'同学';
+    const {data,error}=await API.joinClub(id,c?.name,name);
+    if(error){ toast(error.code==='23505'?'你已经加入了这个社团':'加入失败：'+error.message,'err'); joinBtn.disabled=false; return; }
+    toast('加入成功，欢迎加入「'+(c?.name||'社团')+'」！','ok');
+  }
+  await loadMyData();
+});
+
+/* ================= 表单提交 ================= */
+document.getElementById('contactForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!currentUser){ document.getElementById('contactErr').textContent='请先登录后再留言'; openLogin(); return; }
+  const btn=document.getElementById('contactSubmit'); btn.disabled=true; btn.textContent='发送中…';
+  const data={
+    owner_name:document.getElementById('cName').value.trim(),
+    contact:document.getElementById('cContact').value.trim(),
+    subject:document.getElementById('cSubject').value.trim(),
+    content:document.getElementById('cContent').value.trim()
+  };
+  const {error}=await API.submitMessage(data);
+  btn.disabled=false; btn.textContent='发送留言';
+  if(error){ document.getElementById('contactErr').textContent='发送失败：'+error.message; return; }
+  document.getElementById('contactErr').textContent='';
+  e.target.reset(); toast('留言已发送，感谢你的反馈！','ok');
+});
+document.getElementById('profileForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!currentUser){ openLogin(); return; }
+  const btn=document.getElementById('profileSubmit'); btn.disabled=true; btn.textContent='保存中…';
+  const data={
+    id:currentUser.id,
+    display_name:document.getElementById('pName').value.trim()||null,
+    school:document.getElementById('pSchool').value.trim()||null,
+    major:document.getElementById('pMajor').value.trim()||null,
+    bio:document.getElementById('pBio').value.trim()||null,
+    interests:document.getElementById('pInterests').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean)
+  };
+  const {error}=await API.upsertProfile(data);
+  btn.disabled=false; btn.textContent='保存资料';
+  if(error){ showNotice('profileNotice','保存失败：'+error.message,'err'); return; }
+  showNotice('profileNotice','资料已保存到云端 ✓','ok');
+  await refreshUser();
+});
+document.getElementById('avatarBtn').addEventListener('click',()=>document.getElementById('avatarFile').click());
+document.getElementById('avatarFile').addEventListener('change',async e=>{
+  const file=e.target.files[0]; if(!file) return;
+  if(!file.type.startsWith('image/')){ toast('请选择图片文件','err'); return; }
+  if(file.size>5*1024*1024){ toast('图片不能超过 5MB','err'); return; }
+  if(!currentUser){ openLogin(); return; }
+  toast('正在上传头像…');
+  try{
+    const {url}=await API.uploadAvatar(currentUser.id,file);
+    sessionStorage.setItem('tp_avatar',url);
+    const {error}=await API.upsertProfile({id:currentUser.id,avatar_path:url});
+    if(error) throw error;
+    await refreshUser(); toast('头像已更新（云端存储）','ok');
+  }catch(err){ toast('上传失败：'+(err.message||'请重试'),'err'); }
+});
+
+/* ================= 筛选 ================= */
+document.getElementById('clubSearch').addEventListener('input',e=>renderAllClubs(e.target.value,document.querySelector('#categoryChips .chip.active')?.dataset.cat||'全部'));
+document.getElementById('categoryChips').addEventListener('click',e=>{
+  const chip=e.target.closest('.chip'); if(!chip) return;
+  document.querySelectorAll('#categoryChips .chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');
+  renderAllClubs(document.getElementById('clubSearch').value,chip.dataset.cat);
+});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-leaveclub]'); if(!b) return;
+  if(!currentUser){ openLogin(); return; }
+  const {error}=await API.leaveClub(+b.dataset.leaveclub,currentUser.id);
+  if(error){ toast('操作失败','err'); return; }
+  toast('已退出社团','ok'); await loadMyData();
+});
+
+/* ================= 启动 ================= */
+(async function init(){
+  await API.handleAuthCallback();
+  await refreshUser();
+  await loadData();
+  const hash=(location.hash||'#home').slice(1);
+  navigate(PAGES.includes(hash)?hash:'home');
+})();
+</script>
+</body>
+</html>
