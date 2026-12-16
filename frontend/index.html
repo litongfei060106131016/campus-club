@@ -256,6 +256,60 @@ h1,h2,h3,h4{line-height:1.25;letter-spacing:-.02em;margin:0}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* ========== 消息中心 / 社团交流 ========== */
+.chat-layout{display:grid;grid-template-columns:1fr;gap:16px;min-height:480px}
+.conv-panel,.chat-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+.conv-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border)}
+.conv-head h3{margin:0;font-size:16px}
+.conv-count{background:var(--primary-50);color:var(--primary-700);font-size:12px;font-weight:700;padding:2px 10px;border-radius:var(--radius-full)}
+.conv-list{max-height:220px;overflow-y:auto}
+.conv-item{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:none;background:transparent;text-align:left;cursor:pointer;border-bottom:1px solid var(--slate-100);transition:background .2s}
+.conv-item:hover{background:var(--slate-50)}
+.conv-item.active{background:var(--primary-50)}
+.conv-item .avatar{flex:0 0 auto}
+.conv-item .ci-body{flex:1;min-width:0}
+.conv-item .ci-name{font-weight:600;font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv-item .ci-last{font-size:12px;color:var(--text-subtle);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.empty-mini{text-align:center;color:var(--text-subtle);font-size:13px;padding:32px 16px;line-height:1.7}
+.chat-panel{display:flex;flex-direction:column;min-height:480px}
+.chat-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-subtle);gap:10px}
+.chat-empty .ico{font-size:44px;opacity:.5}
+.chat-empty p{margin:0;font-size:14px}
+.chat-thread{display:flex;flex-direction:column;flex:1;min-height:480px}
+.chat-thread-head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--slate-50)}
+.chat-thread-head strong{font-size:15px}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;max-height:420px}
+.msg{max-width:78%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.5;word-break:break-word;box-shadow:var(--shadow-sm)}
+.msg.mine{align-self:flex-end;background:var(--primary-600);color:#fff;border-bottom-right-radius:4px}
+.msg.theirs{align-self:flex-start;background:var(--slate-100);color:var(--text);border-bottom-left-radius:4px}
+.msg .msg-time{display:block;font-size:11px;opacity:.7;margin-top:4px}
+.chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border)}
+.chat-input .input{flex:1}
+.modal-wide{max-width:680px}
+.club-tabs{display:flex;gap:6px;border-bottom:1px solid var(--border);margin:16px 0}
+.club-tab{border:none;background:transparent;padding:10px 14px;font-size:14px;font-weight:600;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent}
+.club-tab.active{color:var(--primary-600);border-bottom-color:var(--primary-600)}
+.post-compose{background:var(--slate-50);border-radius:var(--radius);padding:14px;margin-bottom:16px}
+.post-list,.member-list{display:flex;flex-direction:column;gap:12px;max-height:46vh;overflow-y:auto}
+.post{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.post-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.post-head .avatar{flex:0 0 auto}
+.post-meta{flex:1;min-width:0}
+.post-meta .pn{font-weight:600;font-size:14px;display:block}
+.post-meta .pt{font-size:11px;color:var(--text-subtle)}
+.post-act{margin-left:auto}
+.post-content{font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--text)}
+.member-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius)}
+.member-item .avatar{flex:0 0 auto}
+.member-item .mn{flex:1;font-weight:600;font-size:14px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--primary-100);color:var(--primary-700);font-weight:700;font-size:15px;overflow:hidden;flex:0 0 auto}
+.avatar img{width:100%;height:100%;object-fit:cover}
+@media(min-width:768px){
+  .chat-layout{grid-template-columns:300px 1fr}
+  .conv-list{max-height:520px}
+  .chat-msgs{max-height:none}
+}
 </style>
 </head>
 <body>
@@ -272,6 +326,7 @@ h1,h2,h3,h4{line-height:1.25;letter-spacing:-.02em;margin:0}
       <a href="#about" data-nav="about">关于我们</a>
       <a href="#service" data-nav="service">服务</a>
       <a href="#contact" data-nav="contact">联系我们</a>
+      <a href="#messages" data-nav="messages" id="navMessages" style="display:none">💬 消息</a>
     </nav>
     <div class="nav-actions">
       <div class="user-chip" id="userChip"><span class="avatar" id="navAvatar">—</span><span id="navName">同学</span></div>
@@ -288,6 +343,7 @@ h1,h2,h3,h4{line-height:1.25;letter-spacing:-.02em;margin:0}
     <a href="#about" data-nav="about">关于我们</a>
     <a href="#service" data-nav="service">服务</a>
     <a href="#contact" data-nav="contact">联系我们</a>
+    <a href="#messages" data-nav="messages" id="mobileMessages" style="display:none">💬 消息</a>
     <a href="#profile" data-nav="profile" id="mobileProfile" style="display:none">个人中心</a>
   </div>
 </header>
@@ -501,7 +557,65 @@ h1,h2,h3,h4{line-height:1.25;letter-spacing:-.02em;margin:0}
     </div>
   </div>
 </section>
+
+<!-- ========== 消息中心（私信） ========== -->
+<section class="page" id="page-messages">
+  <div class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">消息中心</span>
+        <h2>和同频伙伴聊聊</h2>
+        <p>私信只在对话双方之间可见，安心交流</p>
+      </div>
+      <div class="notice" id="messagesNotice"></div>
+      <div class="chat-layout">
+        <aside class="conv-panel">
+          <div class="conv-head"><h3>会话</h3><span class="conv-count" id="convCount">0</span></div>
+          <div class="conv-list" id="convList"><div class="empty-mini">还没有私信<br>去社团里认识新朋友吧</div></div>
+        </aside>
+        <div class="chat-panel" id="chatPanel">
+          <div class="chat-empty" id="chatEmpty"><div class="ico">💬</div><p>选择左侧会话开始聊天</p></div>
+          <div class="chat-thread" id="chatThread" style="display:none">
+            <div class="chat-thread-head">
+              <span class="avatar" id="chatAvatar">—</span>
+              <strong id="chatName">对话</strong>
+              <button class="btn btn-ghost btn-sm" id="chatBack" style="margin-left:auto">返回</button>
+            </div>
+            <div class="chat-msgs" id="chatMsgs"></div>
+            <form class="chat-input" id="chatForm">
+              <input class="input" id="chatText" placeholder="输入消息…" autocomplete="off" maxlength="500">
+              <button class="btn btn-primary btn-sm" type="submit" id="chatSend">发送</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
+
+<!-- 社团空间（群内交流）模态框 -->
+<div class="modal-mask" id="clubModal" role="dialog" aria-modal="true" aria-labelledby="clubModalTitle">
+  <div class="modal modal-wide">
+    <button class="modal-close" id="clubModalClose" aria-label="关闭">×</button>
+    <h2 id="clubModalTitle">社团空间</h2>
+    <p class="sub" id="clubModalSub">和社团伙伴交流</p>
+    <div class="club-tabs">
+      <button class="club-tab active" data-ctab="feed">💬 讨论区</button>
+      <button class="club-tab" data-ctab="members">👥 成员 <span id="memberTabCount"></span></button>
+    </div>
+    <div id="ctab-feed">
+      <div class="post-compose" id="postCompose">
+        <textarea class="textarea" id="postText" placeholder="和社团伙伴分享点什么…" maxlength="500" style="min-height:76px"></textarea>
+        <div style="text-align:right;margin-top:8px"><button class="btn btn-primary btn-sm" id="postSubmit">发布</button></div>
+      </div>
+      <div class="post-list" id="postList"></div>
+    </div>
+    <div id="ctab-members" style="display:none">
+      <div class="member-list" id="memberList"></div>
+    </div>
+  </div>
+</div>
 
 <!-- 页脚 -->
 <footer class="footer">
@@ -616,6 +730,38 @@ const API = {
     const signed = await cloud.storage.createSignedUrl(path, 3600);
     if(signed.error) throw signed.error;
     return { path, url: signed.data };
+  },
+  /* ---- 社团讨论区 ---- */
+  async listClubPosts(clubId){
+    return cloud.database.from('club_posts').select('*').eq('club_id',clubId).order('created_at',{ascending:false});
+  },
+  async addClubPost(clubId, content, ownerName){
+    return cloud.database.from('club_posts').insert({club_id:clubId,content,owner_name:ownerName});
+  },
+  async deleteClubPost(id){
+    return cloud.database.from('club_posts').delete().eq('id',id);
+  },
+  async clubMembers(clubId){
+    return cloud.database.from('memberships').select('*').eq('club_id',clubId);
+  },
+  /* ---- 私信 ---- */
+  async listConversations(uid){
+    return cloud.database.from('conversations').select('*').or(`user_a.eq.${uid},user_b.eq.${uid}`).order('last_at',{ascending:false});
+  },
+  async findConversation(a, b){
+    return cloud.database.from('conversations').select('*').eq('user_a',a).eq('user_b',b).maybeSingle();
+  },
+  async createConversation(a, b, clubId, nameA, nameB){
+    return cloud.database.from('conversations').insert({user_a:a,user_b:b,club_id:clubId||null,user_a_name:nameA,user_b_name:nameB}).select().single();
+  },
+  async listMessages(convId){
+    return cloud.database.from('direct_messages').select('*').eq('conversation_id',convId).order('created_at',{ascending:true});
+  },
+  async sendMessage(convId, senderId, senderName, content){
+    return cloud.database.from('direct_messages').insert({conversation_id:convId,sender_id:senderId,sender_name:senderName,content});
+  },
+  async markConversation(convId, lastMessage){
+    return cloud.database.from('conversations').update({last_message:lastMessage,last_at:new Date().toISOString()}).eq('id',convId);
   }
 };
 
@@ -624,6 +770,10 @@ let currentUser = null;
 let clubsData = [], activitiesData = [];
 let pendingOtp = null;
 let codeTimer = null;
+let activeClub = null;          // 当前打开的社团空间
+let conversationsData = [];     // 会话列表
+let activeConv = null;          // 当前会话
+let chatPollTimer = null;       // 消息轮询
 
 const GRADIENTS = [
   'linear-gradient(135deg,#6366f1,#8b5cf6)','linear-gradient(135deg,#f59e0b,#f97316)',
@@ -647,16 +797,17 @@ function showNotice(id, msg, type){
 }
 
 /* ================= 路由 ================= */
-const PAGES=['home','clubs','events','about','service','contact','profile'];
+const PAGES=['home','clubs','events','about','service','contact','profile','messages'];
 function navigate(page){
   if(!PAGES.includes(page)) page='home';
-  if(page==='profile' && !currentUser){ openLogin(); page='home'; }
+  if((page==='profile'||page==='messages') && !currentUser){ openLogin(); page='home'; }
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+page)?.classList.add('active');
   document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===page));
   document.getElementById('mobileMenu').classList.remove('open');
   document.getElementById('navToggle').setAttribute('aria-expanded','false');
   window.scrollTo({top:0,behavior:'smooth'});
+  if(page==='messages' && currentUser) loadConversations();
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-nav]');
@@ -679,7 +830,10 @@ function clubCard(c,i){
       <div class="tags">${(c.tags||[]).slice(0,3).map(t=>`<span class="tag"># ${escapeHtml(t)}</span>`).join('')}</div>
       <div class="card-foot">
         <span class="members">👥 ${c.member_count||0} 成员</span>
-        <button class="btn ${joined?'btn-outline':'btn-primary'} btn-sm" data-join="${c.id}" ${joined?'data-leave="1"':''}>${joined?'已加入 ✓':'申请加入'}</button>
+        <span style="display:flex;gap:6px">
+          ${joined?`<button class="btn btn-outline btn-sm" data-openclub="${c.id}" title="进入社团空间">💬 交流</button>`:''}
+          <button class="btn ${joined?'btn-ghost':'btn-primary'} btn-sm" data-join="${c.id}" ${joined?'data-leave="1"':''}>${joined?'已加入 ✓':'申请加入'}</button>
+        </span>
       </div>
     </div>
   </article>`;
@@ -740,8 +894,12 @@ function renderUser(){
   const chip=document.getElementById('userChip');
   const loginBtn=document.getElementById('loginBtn');
   const mobileProfile=document.getElementById('mobileProfile');
+  const navMsg=document.getElementById('navMessages');
+  const mMsg=document.getElementById('mobileMessages');
   if(currentUser){
     chip.style.display='flex'; loginBtn.style.display='none'; mobileProfile.style.display='block';
+    if(navMsg) navMsg.style.display='';
+    if(mMsg) mMsg.style.display='block';
     const name=currentUser.name||sessionStorage.getItem('tp_name')||'同学';
     document.getElementById('navName').textContent=name;
     const av=sessionStorage.getItem('tp_avatar');
@@ -749,6 +907,9 @@ function renderUser(){
     chip.onclick=()=>navigate('profile');
   }else{
     chip.style.display='none'; loginBtn.style.display='inline-flex'; mobileProfile.style.display='none';
+    if(navMsg) navMsg.style.display='none';
+    if(mMsg) mMsg.style.display='none';
+    if(chatPollTimer){ clearInterval(chatPollTimer); chatPollTimer=null; }
   }
 }
 async function loadMyData(){
@@ -847,6 +1008,224 @@ document.addEventListener('click',async e=>{
     toast('加入成功，欢迎加入「'+(c?.name||'社团')+'」！','ok');
   }
   await loadMyData();
+});
+
+/* ================= 社团空间：讨论区 + 成员 ================= */
+const clubModal=document.getElementById('clubModal');
+function closeClubModal(){
+  clubModal.classList.remove('open');
+  activeClub=null;
+}
+document.getElementById('clubModalClose').addEventListener('click',closeClubModal);
+clubModal.addEventListener('click',e=>{ if(e.target===clubModal) closeClubModal(); });
+
+async function openClubSpace(clubId){
+  if(!currentUser){ openLogin(); return; }
+  const club=clubsData.find(x=>x.id===clubId);
+  if(!club) return;
+  activeClub=club;
+  document.getElementById('clubModalTitle').textContent=club.name;
+  document.getElementById('clubModalSub').textContent=(club.category||'社团')+' · '+(club.member_count||0)+' 位成员';
+  const compose=document.getElementById('postCompose');
+  const isMember=!!club._joined;
+  compose.style.display=isMember?'block':'none';
+  if(!isMember){
+    document.getElementById('postList').innerHTML='<div class="empty-mini">加入社团后即可参与讨论<br>先申请加入吧～</div>';
+  }
+  clubModal.classList.add('open');
+  switchClubTab('feed');
+  if(isMember){ await loadClubPosts(clubId); await loadClubMembers(clubId); }
+}
+
+function switchClubTab(tab){
+  document.querySelectorAll('.club-tab').forEach(t=>t.classList.toggle('active',t.dataset.ctab===tab));
+  document.getElementById('ctab-feed').style.display=tab==='feed'?'block':'none';
+  document.getElementById('ctab-members').style.display=tab==='members'?'block':'none';
+}
+document.querySelectorAll('.club-tab').forEach(t=>t.addEventListener('click',()=>switchClubTab(t.dataset.ctab)));
+
+function timeAgo(ts){
+  if(!ts) return '';
+  const diff=(Date.now()-new Date(ts).getTime())/1000;
+  if(diff<60) return '刚刚';
+  if(diff<3600) return Math.floor(diff/60)+' 分钟前';
+  if(diff<86400) return Math.floor(diff/3600)+' 小时前';
+  if(diff<604800) return Math.floor(diff/86400)+' 天前';
+  return new Date(ts).toLocaleDateString('zh-CN');
+}
+
+document.getElementById('postSubmit').addEventListener('click',async ()=>{
+  if(!currentUser||!activeClub){ openLogin(); return; }
+  const input=document.getElementById('postText');
+  const content=input.value.trim();
+  if(!content){ toast('说点什么再发布吧','err'); return; }
+  const btn=document.getElementById('postSubmit'); btn.disabled=true; btn.textContent='发布中…';
+  const name=currentUser.name||sessionStorage.getItem('tp_name')||'同学';
+  const {error}=await API.addClubPost(activeClub.id,content,name);
+  btn.disabled=false; btn.textContent='发布';
+  if(error){ toast('发布失败：'+(error.message||'请重试'),'err'); return; }
+  input.value=''; toast('发布成功','ok');
+  await loadClubPosts(activeClub.id);
+});
+
+async function loadClubPosts(clubId){
+  const {data,error}=await API.listClubPosts(clubId);
+  if(error){ document.getElementById('postList').innerHTML='<div class="empty-mini">加载失败：'+escapeHtml(error.message)+'</div>'; return; }
+  const list=data||[];
+  document.getElementById('postList').innerHTML=list.length ? list.map(p=>{
+    const mine=p.owner_id===currentUser.id;
+    return `<article class="post">
+      <div class="post-head"><span class="avatar">${escapeHtml(initials(p.owner_name))}</span>
+        <div class="post-meta"><span class="pn">${escapeHtml(p.owner_name||'同学')}${mine?'（我）':''}</span><span class="pt">${timeAgo(p.created_at)}</span></div>
+        ${mine?`<button class="btn btn-ghost btn-sm post-act" data-delpost="${p.id}" title="删除">🗑</button>`:''}
+      </div>
+      <div class="post-content">${escapeHtml(p.content)}</div>
+    </article>`;
+  }).join('') : '<div class="empty-mini">还没有人发言，来抢占第一条吧～</div>';
+}
+
+async function loadClubMembers(clubId){
+  const res=await API.clubMembers(clubId);
+  const list=(res.data||[]).filter(m=>m.user_id!==currentUser.id);
+  document.getElementById('memberTabCount').textContent=(res.data||[]).length||'';
+  const box=document.getElementById('memberList');
+  if(!list.length){ box.innerHTML='<div class="empty-mini">还没有其他成员加入</div>'; return; }
+  box.innerHTML=list.map(m=>`<div class="member-item">
+    <span class="avatar">${escapeHtml(initials(m.user_name))}</span>
+    <span class="mn">${escapeHtml(m.user_name||'同频伙伴')}</span>
+    <button class="btn btn-outline btn-sm" data-chatwith="${escapeHtml(m.user_id)}" data-chatname="${escapeHtml(m.user_name||'同频伙伴')}">💬 私信</button>
+  </div>`).join('');
+}
+
+/* ================= 私信消息中心 ================= */
+function uid(){ return currentUser?.id; }
+function convPeer(c){
+  const iAmA = c.user_a===uid();
+  const otherId = iAmA ? c.user_b : c.user_a;
+  const otherName = iAmA ? (c.user_b_name||convNameCache[c.id]) : (c.user_a_name||convNameCache[c.id]);
+  return { id: otherId, name: otherName || otherId.slice(0,8) };
+}
+const convNameCache={};
+function fmtTime(ts){ const d=new Date(ts); return isNaN(d)?'':`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
+
+async function loadConversations(){
+  if(!currentUser) return;
+  const {data,error}=await API.listConversations(uid());
+  if(error){ showNotice('messagesNotice','加载会话失败：'+error.message,'err'); return; }
+  conversationsData=data||[];
+  document.getElementById('convCount').textContent=conversationsData.length;
+  const box=document.getElementById('convList');
+  if(!conversationsData.length){
+    box.innerHTML='<div class="empty-mini">还没有私信<br>去社团里认识新朋友吧</div>';
+    return;
+  }
+  box.innerHTML=conversationsData.map(c=>{
+    const peer=convPeer(c);
+    const active=activeConv&&activeConv.id===c.id;
+    return `<button class="conv-item ${active?'active':''}" data-conv="${c.id}">
+      <span class="avatar">${escapeHtml(initials(peer.name))}</span>
+      <span class="ci-body">
+        <span class="ci-name">${escapeHtml(peer.name)}</span>
+        <span class="ci-last">${escapeHtml((c.last_message||'开始聊天吧').slice(0,24))}</span>
+      </span>
+    </button>`;
+  }).join('');
+}
+
+async function openConversation(convId){
+  const c=conversationsData.find(x=>x.id===convId);
+  if(!c) return;
+  activeConv=c;
+  const peer=convPeer(c);
+  document.getElementById('chatEmpty').style.display='none';
+  document.getElementById('chatThread').style.display='flex';
+  document.getElementById('chatName').textContent=peer.name;
+  document.getElementById('chatAvatar').textContent=initials(peer.name);
+  document.querySelectorAll('.conv-item').forEach(x=>x.classList.toggle('active',+x.dataset.conv===convId));
+  await loadMessages(convId);
+  if(chatPollTimer) clearInterval(chatPollTimer);
+  chatPollTimer=setInterval(()=>{ if(activeConv&&activeConv.id===convId) loadMessages(convId,true); },4000);
+}
+
+async function loadMessages(convId, silent){
+  const {data,error}=await API.listMessages(convId);
+  if(error) return;
+  const box=document.getElementById('chatMsgs');
+  const list=data||[];
+  box.innerHTML=list.length ? list.map(m=>{
+    const mine=m.sender_id===uid();
+    return `<div class="msg ${mine?'mine':'theirs'}">${escapeHtml(m.content)}<span class="msg-time">${fmtTime(m.created_at)}</span></div>`;
+  }).join('') : '<div class="empty-mini">还没有消息，打个招呼吧～</div>';
+  box.scrollTop=box.scrollHeight;
+  if(!silent) return;
+}
+
+async function startChatWith(otherId, otherName, clubId){
+  if(!currentUser){ openLogin(); return; }
+  const me=uid();
+  if(otherId===me){ toast('不能和自己私信','err'); return; }
+  const myName=currentUser.name||sessionStorage.getItem('tp_name')||'同学';
+  const [a,b]=[me,otherId].sort();
+  const nameA = a===me ? myName : otherName;
+  const nameB = b===me ? myName : otherName;
+  let conv=await API.findConversation(a,b);
+  if(conv.error){ toast('查询会话失败：'+conv.error.message,'err'); return; }
+  if(!conv.data){
+    const created=await API.createConversation(a,b,clubId,nameA,nameB);
+    if(created.error){ toast('创建会话失败：'+created.error.message,'err'); return; }
+    conv={data:created.data};
+  }
+  convNameCache[conv.data.id]=otherName;
+  closeClubModal();
+  navigate('messages');
+  await loadConversations();
+  await openConversation(conv.data.id);
+}
+
+document.getElementById('chatBack').addEventListener('click',()=>{
+  if(chatPollTimer){ clearInterval(chatPollTimer); chatPollTimer=null; }
+  activeConv=null;
+  document.getElementById('chatThread').style.display='none';
+  document.getElementById('chatEmpty').style.display='flex';
+  document.querySelectorAll('.conv-item').forEach(x=>x.classList.remove('active'));
+});
+
+document.getElementById('convList').addEventListener('click',e=>{
+  const item=e.target.closest('[data-conv]');
+  if(item) openConversation(+item.dataset.conv);
+});
+
+document.getElementById('chatForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!activeConv||!currentUser) return;
+  const input=document.getElementById('chatText');
+  const text=input.value.trim();
+  if(!text) return;
+  const btn=document.getElementById('chatSend');
+  btn.disabled=true; input.value='';
+  const name=currentUser.name||sessionStorage.getItem('tp_name')||'同学';
+  const sent=await API.sendMessage(activeConv.id,uid(),name,text);
+  if(sent.error){ toast('发送失败：'+sent.error.message,'err'); btn.disabled=false; input.value=text; return; }
+  await API.markConversation(activeConv.id,text);
+  btn.disabled=false;
+  await loadMessages(activeConv.id);
+  await loadConversations();
+});
+
+/* ---- 委托：打开社团空间 / 发起私信 / 删除帖子 ---- */
+document.addEventListener('click',async e=>{
+  const openBtn=e.target.closest('[data-openclub]');
+  if(openBtn){ openClubSpace(+openBtn.dataset.openclub); return; }
+  const chatBtn=e.target.closest('[data-chatwith]');
+  if(chatBtn){ startChatWith(chatBtn.dataset.chatwith,chatBtn.dataset.chatname,activeClub?.id); return; }
+  const delBtn=e.target.closest('[data-delpost]');
+  if(delBtn){
+    if(!confirm('确定删除这条发言吗？')) return;
+    const {error}=await API.deleteClubPost(+delBtn.dataset.delpost);
+    if(error){ toast('删除失败：'+error.message,'err'); return; }
+    toast('已删除','ok');
+    if(activeClub) await loadClubPosts(activeClub.id);
+  }
 });
 
 /* ================= 表单提交 ================= */
