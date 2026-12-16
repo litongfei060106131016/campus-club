@@ -7,7 +7,7 @@
 | 入口 | 地址 |
 |---|---|
 | 前台首页 | https://campus-club-tongpin.pages.dev/ |
-| 管理后台 | https://campus-club-tongpin.pages.dev/admin.html |
+| 管理后台 | https://campus-club-tongpin.pages.dev/admin （`/admin.html` 会 308 跳转至此）|
 | GitHub 仓库 | https://github.com/litongfei060106131016/campus-club |
 
 ## 📁 工程结构
