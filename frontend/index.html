@@ -711,7 +711,10 @@ const API = {
   async upsertProfile(data){
     return cloud.database.from('profiles').upsert(data).select();
   },
-  async joinClub(clubId, clubName, userName){
+  async joinClub(clubId, clubName, userName, uid){
+    // 幂等：先查该用户是否已加入，避免重复插入触发 (club_id,user_id) 唯一约束
+    const exist = await cloud.database.from('memberships').select('id').eq('club_id',clubId).eq('user_id',uid).maybeSingle();
+    if(!exist.error && exist.data) return {data:exist.data, already:true};
     return cloud.database.from('memberships').insert({club_id:clubId,user_name:userName});
   },
   async leaveClub(clubId, uid){
@@ -1003,9 +1006,12 @@ document.addEventListener('click',async e=>{
     toast('已退出社团','ok');
   }else{
     const name=currentUser.name||sessionStorage.getItem('tp_name')||'同学';
-    const {data,error}=await API.joinClub(id,c?.name,name);
-    if(error){ toast(error.code==='23505'?'你已经加入了这个社团':'加入失败：'+error.message,'err'); joinBtn.disabled=false; return; }
-    toast('加入成功，欢迎加入「'+(c?.name||'社团')+'」！','ok');
+    const {data,error,already}=await API.joinClub(id,c?.name,name,currentUser.id);
+    if(error){
+      const dup = error.code==='23505'||/duplicate|unique constraint/i.test(error.message||'');
+      toast(dup?'你已经加入了这个社团，无需重复申请':'加入失败：'+error.message,'err'); joinBtn.disabled=false; return;
+    }
+    toast(already?'你已经在这个社团里啦 ✓':'加入成功，欢迎加入「'+(c?.name||'社团')+'」！','ok');
   }
   await loadMyData();
 });
@@ -1298,8 +1304,8 @@ document.addEventListener('click',async e=>{
 /* ================= 启动 ================= */
 (async function init(){
   await API.handleAuthCallback();
-  await refreshUser();
   await loadData();
+  await refreshUser();
   const hash=(location.hash||'#home').slice(1);
   navigate(PAGES.includes(hash)?hash:'home');
 })();
